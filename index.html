@@ -19,20 +19,21 @@
   --ease:cubic-bezier(.22,1,.36,1);
   --serif:"Cormorant Garamond",Georgia,serif;
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;
-  --h1:clamp(2.6rem,11vw,5.2rem);
+  --h1:clamp(2.35rem,10.5vw,5rem);
   --h2:clamp(1.9rem,7vw,3rem);
   --p:clamp(.95rem,3.8vw,1.05rem);
   --pad:clamp(1.25rem,6vw,3rem);
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--creme);color:var(--cafe);font:400 var(--p)/1.65 var(--sans);padding-bottom:6.5rem;overflow-x:hidden}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h1,h2,h3{text-wrap:balance;font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
 h1{font-size:var(--h1)} h2{font-size:var(--h2)} h3{font-size:1.7rem}
 a{color:inherit}
 .ico{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:2px solid var(--ouro-esc);outline-offset:3px}
-section{padding:clamp(3.5rem,12vw,6rem) var(--pad)}
+section h2,section header p{text-align:center}
+section{padding:clamp(2.75rem,10vw,5.5rem) var(--pad)}
 .wrap{max-width:68rem;margin:auto}
 
 /* ============ BOTÕES (feedback tátil scale .97) ============ */
@@ -47,23 +48,30 @@ section{padding:clamp(3.5rem,12vw,6rem) var(--pad)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(197,163,104,.55)}70%,100%{box-shadow:0 0 0 18px rgba(197,163,104,0)}}
 
 /* ============ HERO ============ */
-.hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;
-  background:radial-gradient(120% 60% at 80% 0,var(--seda),transparent 70%),var(--creme);position:relative}
-.hero h1{max-width:11ch}
-.hero p.sub{max-width:30ch;opacity:.8}
-.selo{align-self:flex-start;display:flex;gap:.6rem;align-items:center;padding:.5rem .95rem;border-radius:999px;
+.hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;gap:1.1rem;overflow:hidden;
+  padding-top:clamp(1.25rem,5dvh,3rem);padding-bottom:7.5rem;background:var(--creme)}
+.hero::before{content:"";position:absolute;width:80vmax;height:80vmax;right:-40vmax;top:-38vmax;border-radius:50%;
+  background:radial-gradient(circle,rgba(197,163,104,.3),transparent 65%);pointer-events:none}
+.hero>*{position:relative}
+.hero{text-align:center}
+.hero h1{max-width:12ch;margin-inline:auto}
+.hero p.sub{max-width:30ch;opacity:.8;margin-inline:auto}
+.selo{display:inline-flex;gap:.6rem;align-items:center;padding:.5rem .95rem;border-radius:999px;
   background:rgba(249,246,240,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:var(--linha);font-size:.85rem;font-weight:500}
 .selo b{color:var(--ouro-esc);letter-spacing:.1em}
-/* A linha dourada que desenha a sobrancelha: o momento memorável da página */
-.arco{width:100%;max-width:30rem;height:auto;overflow:visible}
-.arco path{fill:none;stroke:var(--ouro);stroke-linecap:round}
-.arco .fio{stroke-width:2.2;stroke-dasharray:640;stroke-dashoffset:640;animation:desenha 2.4s .3s var(--ease) forwards}
-.arco .fino{stroke-width:1;opacity:.5;stroke-dasharray:640;stroke-dashoffset:640;animation:desenha 2.8s .6s var(--ease) forwards}
-.arco circle{fill:var(--ouro);opacity:0;animation:aparece .6s 2.4s forwards}
+/* Olho e sobrancelha desenhados a linha dourada: o momento memorável da página */
+.arte{order:-1;align-self:center;width:min(100%,26rem);height:clamp(8rem,30dvh,16rem);margin-bottom:auto;overflow:visible}
+.arte path,.arte circle{fill:none;stroke:var(--ouro);stroke-linecap:round}
+.arte .tr{stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:desenha 2.2s var(--ease) forwards}
+.arte .t2{animation-delay:.5s}.arte .t3{animation-delay:1s}
+.arte .fino{stroke-width:1;opacity:.5}
+.arte .fade{opacity:0;animation:aparece .8s 2s forwards}
+.arte .pupila{fill:var(--ouro);stroke:none}
 @keyframes desenha{to{stroke-dashoffset:0}}
 @keyframes aparece{to{opacity:1}}
-.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
-.hero .cta small{opacity:.65}
+.hero .cta{display:flex;flex-direction:column;gap:.7rem;align-items:stretch;margin-top:.4rem}
+.hero .cta .btn{padding:1.1rem 1.6rem;font-size:1rem}
+.hero .cta small{opacity:.65;text-align:center}
 
 /* ============ REVEAL (IntersectionObserver) ============ */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
@@ -74,14 +82,14 @@ section{padding:clamp(3.5rem,12vw,6rem) var(--pad)}
 .servicos .wrap{padding-inline:var(--pad)}
 .servicos header{max-width:32rem;margin-bottom:2rem}
 .servicos header p{margin-top:.8rem;opacity:.75}
-.trilho{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem 12vw 2.5rem;
+.trilho{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:1.25rem calc((100vw - min(74vw,19rem))/2) 2rem;
   scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .trilho::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(74vw,19rem);scroll-snap-align:center;min-height:24rem;display:flex;flex-direction:column;gap:1rem;
+.card{flex:0 0 min(74vw,19rem);scroll-snap-align:center;display:flex;will-change:transform;flex-direction:column;gap:1rem;
   padding:1.6rem;border-radius:1.6rem;background:rgba(249,246,240,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:var(--linha);transform:scale(var(--s,.92));opacity:var(--o,.7);transition:transform .25s linear,opacity .25s linear}
+  border:var(--linha);transform:scale(var(--s,.92));scroll-snap-stop:always;opacity:var(--o,.7);transition:transform .25s linear,opacity .25s linear}
 .card .ico{width:2.6rem;height:2.6rem;color:var(--ouro-esc)}
-.card p{opacity:.8;font-size:.95rem}
+.card p{opacity:.8;font-size:.95rem;flex:1}
 .card .btn{margin-top:auto;align-self:flex-start;padding:.75rem 1.2rem;font-size:.85rem}
 .pontos{display:flex;justify-content:center;gap:.5rem}
 .pontos i{width:.45rem;height:.45rem;border-radius:99px;background:rgba(42,33,28,.2);transition:all .4s var(--ease)}
@@ -97,15 +105,17 @@ section{padding:clamp(3.5rem,12vw,6rem) var(--pad)}
 
 /* ============ EQUIPA ============ */
 .equipa{background:var(--cafe);color:var(--creme)}
+.equipa h2{white-space:nowrap;font-size:clamp(1.55rem,7.6vw,3rem)}
 .equipa .par{display:grid;gap:2rem;margin-top:2rem}
 .pessoa{display:flex;gap:1.2rem;align-items:center}
 .avatar{width:5.2rem;height:5.2rem;border-radius:50%;flex:none;display:grid;place-items:center;
   font:500 2.2rem var(--serif);color:var(--cafe);background:radial-gradient(circle at 30% 25%,#e3cfa3,var(--ouro))}
-.pessoa p{opacity:.8;font-size:.95rem;max-width:34ch}
+.pessoa h3{font-size:1.5rem}
+.pessoa p{opacity:.8;font-size:.85rem;line-height:1.5;max-width:30ch}
 
 /* ============ TESTEMUNHOS ============ */
 .prova header{margin-bottom:1.5rem}
-.slides{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem var(--pad) 1.5rem;margin-inline:calc(var(--pad)*-1);scrollbar-width:none}
+.slides{overscroll-behavior-x:contain;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem var(--pad) 1.5rem;margin-inline:calc(var(--pad)*-1);scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 blockquote{flex:0 0 min(82vw,22rem);scroll-snap-align:start;padding:1.5rem;border-radius:1.4rem;border:var(--linha);
   background:rgba(239,233,223,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -124,27 +134,35 @@ footer{padding:2rem var(--pad);text-align:center;font-size:.8rem;opacity:.65}
 
 /* ============ DOCK FIXO (vidro fosco) ============ */
 .dock{position:fixed;z-index:50;left:50%;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));width:min(calc(100% - 1.6rem),30rem);
-  display:grid;grid-template-columns:1.6fr 1fr;gap:.5rem;padding:.5rem;border-radius:999px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.4rem;padding:.4rem;border-radius:999px;
   background:rgba(249,246,240,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:var(--linha);box-shadow:0 10px 30px -12px rgba(42,33,28,.35);
   transform:translate(-50%,0);transition:transform .6s var(--ease)}
-.dock .btn{padding:.9rem .6rem;font-size:.9rem;white-space:nowrap}
+.dock.off{transform:translate(-50%,160%)}
+.dock .btn{padding:.85rem .8rem;gap:.4rem;font-size:clamp(.74rem,3.5vw,.88rem);white-space:nowrap;min-width:0;overflow:hidden}
+.dock .btn-circ{width:3rem;height:3rem;padding:0}
+.dock .ico{width:1.2rem;height:1.2rem}
 
 /* ============ DESKTOP ============ */
 @media(min-width:48rem){
   body{padding-bottom:7rem}
-  .hero{flex-direction:row;align-items:center;justify-content:space-between;gap:4rem}
+  .hero{flex-direction:row;align-items:center;justify-content:space-between;gap:4rem;padding-bottom:5rem}
   .hero>div{flex:1}
+  .hero,section h2,section header p{text-align:left}
+  .hero h1,.hero p.sub{margin-inline:0}
+  .equipa h2{white-space:normal;font-size:var(--h2)}
+  .arte{order:2;flex:1;height:auto;margin:0;max-width:34rem}
+  .hero .cta{flex-direction:row;align-items:center}
+  .hero .cta small{text-align:left}
   .trilho{padding-inline:max(var(--pad),calc((100vw - 68rem)/2))}
   .card{flex-basis:20rem}
   .porque ul{grid-template-columns:repeat(2,1fr);gap:2rem 4rem}
   .equipa .par{grid-template-columns:1fr 1fr}
-  .local .grid{grid-template-columns:1fr 1fr;align-items:center}
-  .slides{margin-inline:0;padding-inline:0}
+    .slides{margin-inline:0;padding-inline:0}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .arco path{stroke-dashoffset:0!important}.arco circle{opacity:1!important}
+  .arte .tr{stroke-dashoffset:0!important}.arte .fade{opacity:1!important}
   .rv{opacity:1;transform:none}
 }
 </style>
@@ -164,28 +182,29 @@ footer{padding:2rem var(--pad);text-align:center;font-size:.8rem;opacity:.65}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
   <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.800 5.700 6.200.900-4.500 4.400 1.100 6.200L12 17.200l-5.600 3 1.100-6.200L3 9.600l6.200-.9L12 3Z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.700-5A8.500 8.500 0 1 1 8 19.300L3 21Z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2L9 9.500Z"/></symbol>
 </svg>
 
 <main>
 <!-- ============ HERO ============ -->
 <section class="hero" id="topo">
+  <svg class="arte" viewBox="0 0 400 220" role="img" aria-label="Olho e sobrancelha desenhados a linha dourada">
+    <path class="tr" pathLength="1" d="M52 92 C120 22 270 8 352 66"/>
+    <path class="tr t2 fino" pathLength="1" d="M60 108 C130 44 270 30 346 80"/>
+    <path class="tr t3" pathLength="1" d="M60 170 C120 115 280 115 340 170 C280 215 120 215 60 170Z"/>
+    <circle class="fade" cx="200" cy="165" r="20"/><circle class="fade pupila" cx="200" cy="165" r="7"/>
+    <path class="fade" d="M95 152 80 132M130 138 120 114M165 131 160 106M200 129 200 104M235 131 240 106M270 138 280 114M305 152 320 132"/>
+  </svg>
   <div class="rv">
     <p class="selo"><b aria-hidden="true">5.0 ★</b> no Google · 36+ avaliações</p>
     <h1 style="margin-top:1.4rem">O seu olhar, mais bonito sem deixar de ser o seu.</h1>
     <p class="sub" style="margin-top:1.2rem">Sobrancelhas desenhadas à linha, fio a fio, em Paço de Arcos. Marque em segundos.</p>
     <div class="cta" style="margin-top:1.8rem">
-      <a class="btn btn-ouro pulse" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
+      <a class="btn btn-ouro pulse" id="cta-hero" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
       <small>Resposta rápida, de terça a sábado</small>
     </div>
   </div>
-  <!-- Linha dourada que se desenha sozinha -->
-  <svg class="arco" viewBox="0 0 400 200" role="img" aria-label="Linha dourada desenhando o arco de uma sobrancelha">
-    <path class="fio"  d="M20 150 C 90 50, 230 20, 380 95"/>
-    <path class="fino" d="M20 165 C 100 80, 240 55, 380 110"/>
-    <path class="fino" d="M30 135 C 110 40, 240 10, 372 80"/>
-    <circle cx="380" cy="95" r="4"/>
-  </svg>
 </section>
 
 <!-- ============ SERVIÇOS ============ -->
@@ -233,8 +252,8 @@ footer{padding:2rem var(--pad);text-align:center;font-size:.8rem;opacity:.65}
   <div class="wrap">
     <h2 class="rv">Quem cuida do seu olhar</h2>
     <div class="par">
-      <div class="pessoa rv"><div class="avatar" aria-hidden="true">M</div><div><h3>Márcia</h3><p>Especialista em design com linha e brow lamination. Mão leve e olho clínico.</p></div></div>
-      <div class="pessoa rv" style="--d:.1s"><div class="avatar" aria-hidden="true">D</div><div><h3>Djamila</h3><p>Especialista em henna, pestanas e microblading. Resultados naturais, sempre.</p></div></div>
+      <div class="pessoa rv"><div class="avatar" aria-hidden="true">M</div><div><h3>Márcia</h3><p>Linha e brow lamination, com mão leve.</p></div></div>
+      <div class="pessoa rv" style="--d:.1s"><div class="avatar" aria-hidden="true">D</div><div><h3>Djamila</h3><p>Henna, pestanas e microblading, sempre naturais.</p></div></div>
     </div>
   </div>
 </section>
@@ -262,10 +281,6 @@ footer{padding:2rem var(--pad);text-align:center;font-size:.8rem;opacity:.65}
         <div><svg class="ico"><use href="#i-relogio"/></svg><p><strong>Terça a sábado</strong>Até às 19h00</p></div>
       </div>
     </div>
-    <div class="rv" style="--d:.1s;display:grid;gap:.8rem;align-content:center">
-      <a class="btn btn-vidro" data-maps href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Abrir no Google Maps</a>
-      <a class="btn btn-ouro" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
-    </div>
   </div>
 </section>
 </main>
@@ -273,15 +288,17 @@ footer{padding:2rem var(--pad);text-align:center;font-size:.8rem;opacity:.65}
 <footer>© <span id="ano"></span> Sobrancelhas à Linha · Paço de Arcos</footer>
 
 <!-- ============ DOCK FIXO ============ -->
-<nav class="dock" aria-label="Ações rápidas">
+<nav class="dock off" id="dock" aria-label="Ações rápidas">
   <a class="btn btn-ouro" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
-  <a class="btn btn-vidro" data-maps href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Como chegar</a>
+  <a class="btn btn-vidro btn-circ" data-maps href="#" target="_blank" rel="noopener" aria-label="Como chegar" title="Como chegar"><svg class="ico"><use href="#i-pin"/></svg></a>
+  <a class="btn btn-vidro btn-circ" data-reviews href="#" target="_blank" rel="noopener" aria-label="Ver avaliações no Google" title="Avaliações"><svg class="ico"><use href="#i-star"/></svg></a>
 </nav>
 
 <script>
 /* ============ CONFIGURAÇÃO · edite apenas aqui ============ */
 const WHATSAPP = "351900000000"; // TROCAR: indicativo + número, só dígitos (ex.: 351912345678)
 const MORADA   = "R. Alfredo Lopes Vilaverde 10A, 2770-004 Paço de Arcos, Portugal";
+const AVALIACOES = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Sobrancelhas à Linha Paço de Arcos"); // TROCAR pelo link direto das avaliações (g.page/r/…) se o tiveres
 const MSG      = "Olá! Vi o vosso site e gostaria de marcar uma sessão.";
 
 /* Links do WhatsApp (mensagem pré-preenchida; os cartões acrescentam o serviço) */
@@ -294,6 +311,7 @@ document.querySelectorAll("[data-wa]").forEach(a=>{
 document.querySelectorAll("[data-maps]").forEach(a=>{
   a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MORADA);
 });
+document.querySelectorAll("[data-reviews]").forEach(a=>a.href = AVALIACOES);
 document.getElementById("ano").textContent = new Date().getFullYear();
 
 /* ============ REVEAL AO SCROLL ============ */
@@ -301,6 +319,11 @@ const io = new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
 }),{threshold:.15, rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* ============ DOCK: aparece quando o botão do hero deixa de estar visível ============ */
+const dock = document.getElementById("dock");
+new IntersectionObserver(([e])=>dock.classList.toggle("off", e.isIntersecting),{threshold:.6})
+  .observe(document.getElementById("cta-hero"));
 
 /* ============ CARROSSEL: escala/profundidade conforme a distância ao centro ============ */
 const trilho = document.getElementById("trilho");
