@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobrancelhas à Linha · Estúdio de sobrancelhas em Paço de Arcos</title>
+<meta name="description" content="Design de sobrancelhas com linha, brow lamination, lifting de pestanas, henna e microblading em Paço de Arcos. Marque a sua sessão pelo WhatsApp.">
+<meta name="theme-color" content="#F9F6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --creme:#F9F6F0; --seda:#EFE9DF; --cafe:#2A211C; --ouro:#C5A368;
+  --ouro-esc:#8F6F36;               /* ouro escurecido: texto pequeno com contraste AA */
+  --linha:1px solid rgba(42,33,28,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --h1:clamp(2.6rem,11vw,5.2rem);
+  --h2:clamp(1.9rem,7vw,3rem);
+  --p:clamp(.95rem,3.8vw,1.05rem);
+  --pad:clamp(1.25rem,6vw,3rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--cafe);font:400 var(--p)/1.65 var(--sans);padding-bottom:6.5rem;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:var(--h1)} h2{font-size:var(--h2)} h3{font-size:1.7rem}
+a{color:inherit}
+.ico{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--ouro-esc);outline-offset:3px}
+section{padding:clamp(3.5rem,12vw,6rem) var(--pad)}
+.wrap{max-width:68rem;margin:auto}
+
+/* ============ BOTÕES (feedback tátil scale .97) ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:0;border-radius:999px;
+  padding:1rem 1.6rem;font:600 .95rem var(--sans);text-decoration:none;cursor:pointer;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s}
+.btn:active{transform:scale(.97)}
+.btn-ouro{background:var(--ouro);color:var(--cafe)}
+.btn-ouro:hover{background:#d2b27a}
+.btn-vidro{background:rgba(249,246,240,.55);border:var(--linha);color:var(--cafe)}
+.pulse{animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(197,163,104,.55)}70%,100%{box-shadow:0 0 0 18px rgba(197,163,104,0)}}
+
+/* ============ HERO ============ */
+.hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;
+  background:radial-gradient(120% 60% at 80% 0,var(--seda),transparent 70%),var(--creme);position:relative}
+.hero h1{max-width:11ch}
+.hero p.sub{max-width:30ch;opacity:.8}
+.selo{align-self:flex-start;display:flex;gap:.6rem;align-items:center;padding:.5rem .95rem;border-radius:999px;
+  background:rgba(249,246,240,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:var(--linha);font-size:.85rem;font-weight:500}
+.selo b{color:var(--ouro-esc);letter-spacing:.1em}
+/* A linha dourada que desenha a sobrancelha: o momento memorável da página */
+.arco{width:100%;max-width:30rem;height:auto;overflow:visible}
+.arco path{fill:none;stroke:var(--ouro);stroke-linecap:round}
+.arco .fio{stroke-width:2.2;stroke-dasharray:640;stroke-dashoffset:640;animation:desenha 2.4s .3s var(--ease) forwards}
+.arco .fino{stroke-width:1;opacity:.5;stroke-dasharray:640;stroke-dashoffset:640;animation:desenha 2.8s .6s var(--ease) forwards}
+.arco circle{fill:var(--ouro);opacity:0;animation:aparece .6s 2.4s forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.hero .cta small{opacity:.65}
+
+/* ============ REVEAL (IntersectionObserver) ============ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ SERVIÇOS · carrossel com scroll-snap e profundidade ============ */
+.servicos{background:var(--seda);padding-inline:0}
+.servicos .wrap{padding-inline:var(--pad)}
+.servicos header{max-width:32rem;margin-bottom:2rem}
+.servicos header p{margin-top:.8rem;opacity:.75}
+.trilho{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem 12vw 2.5rem;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trilho::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(74vw,19rem);scroll-snap-align:center;min-height:24rem;display:flex;flex-direction:column;gap:1rem;
+  padding:1.6rem;border-radius:1.6rem;background:rgba(249,246,240,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:var(--linha);transform:scale(var(--s,.92));opacity:var(--o,.7);transition:transform .25s linear,opacity .25s linear}
+.card .ico{width:2.6rem;height:2.6rem;color:var(--ouro-esc)}
+.card p{opacity:.8;font-size:.95rem}
+.card .btn{margin-top:auto;align-self:flex-start;padding:.75rem 1.2rem;font-size:.85rem}
+.pontos{display:flex;justify-content:center;gap:.5rem}
+.pontos i{width:.45rem;height:.45rem;border-radius:99px;background:rgba(42,33,28,.2);transition:all .4s var(--ease)}
+.pontos i.on{width:1.6rem;background:var(--ouro)}
+
+/* ============ PORQUÊ (ícones) ============ */
+.porque ul{list-style:none;padding:0;display:grid;gap:1.8rem;margin-top:2rem}
+.porque li{display:flex;gap:1rem;align-items:flex-start;padding-bottom:1.8rem;border-bottom:var(--linha)}
+.porque li:last-child{border:0}
+.porque .ico{color:var(--ouro-esc);margin-top:.2rem}
+.porque h3{font-size:1.45rem;margin-bottom:.2rem}
+.porque p{opacity:.75;max-width:38ch}
+
+/* ============ EQUIPA ============ */
+.equipa{background:var(--cafe);color:var(--creme)}
+.equipa .par{display:grid;gap:2rem;margin-top:2rem}
+.pessoa{display:flex;gap:1.2rem;align-items:center}
+.avatar{width:5.2rem;height:5.2rem;border-radius:50%;flex:none;display:grid;place-items:center;
+  font:500 2.2rem var(--serif);color:var(--cafe);background:radial-gradient(circle at 30% 25%,#e3cfa3,var(--ouro))}
+.pessoa p{opacity:.8;font-size:.95rem;max-width:34ch}
+
+/* ============ TESTEMUNHOS ============ */
+.prova header{margin-bottom:1.5rem}
+.slides{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem var(--pad) 1.5rem;margin-inline:calc(var(--pad)*-1);scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+blockquote{flex:0 0 min(82vw,22rem);scroll-snap-align:start;padding:1.5rem;border-radius:1.4rem;border:var(--linha);
+  background:rgba(239,233,223,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+blockquote .est{color:var(--ouro-esc);letter-spacing:.15em;font-size:.9rem}
+blockquote p{font:italic 500 1.3rem/1.35 var(--serif);margin:.6rem 0 1rem}
+blockquote cite{font-style:normal;font-size:.85rem;opacity:.7}
+
+/* ============ LOCALIZAÇÃO ============ */
+.local{background:var(--seda)}
+.local .grid{display:grid;gap:2rem}
+.info{display:grid;gap:1.4rem}
+.info div{display:flex;gap:1rem;align-items:flex-start}
+.info .ico{color:var(--ouro-esc);margin-top:.15rem}
+.info strong{display:block;font-weight:600}
+footer{padding:2rem var(--pad);text-align:center;font-size:.8rem;opacity:.65}
+
+/* ============ DOCK FIXO (vidro fosco) ============ */
+.dock{position:fixed;z-index:50;left:50%;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));width:min(calc(100% - 1.6rem),30rem);
+  display:grid;grid-template-columns:1.6fr 1fr;gap:.5rem;padding:.5rem;border-radius:999px;
+  background:rgba(249,246,240,.68);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:var(--linha);box-shadow:0 10px 30px -12px rgba(42,33,28,.35);
+  transform:translate(-50%,0);transition:transform .6s var(--ease)}
+.dock .btn{padding:.9rem .6rem;font-size:.9rem;white-space:nowrap}
+
+/* ============ DESKTOP ============ */
+@media(min-width:48rem){
+  body{padding-bottom:7rem}
+  .hero{flex-direction:row;align-items:center;justify-content:space-between;gap:4rem}
+  .hero>div{flex:1}
+  .trilho{padding-inline:max(var(--pad),calc((100vw - 68rem)/2))}
+  .card{flex-basis:20rem}
+  .porque ul{grid-template-columns:repeat(2,1fr);gap:2rem 4rem}
+  .equipa .par{grid-template-columns:1fr 1fr}
+  .local .grid{grid-template-columns:1fr 1fr;align-items:center}
+  .slides{margin-inline:0;padding-inline:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .arco path{stroke-dashoffset:0!important}.arco circle{opacity:1!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ SPRITE DE ÍCONES (traço fino, estilo Lucide/Phosphor) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linha" viewBox="0 0 24 24"><path d="M3 15c3-7 9-9 18-6"/><path d="M3 18c4-4 9-5 18-3"/><circle cx="20.5" cy="9.5" r="1"/></symbol>
+  <symbol id="i-lami" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 4.5 9-4.5" opacity=".5"/></symbol>
+  <symbol id="i-lash" viewBox="0 0 24 24"><path d="M3 14c3-4 6-6 9-6s6 2 9 6"/><circle cx="12" cy="14" r="2"/><path d="M5 9 3.5 6.5M9 7 8 4M15 7l1-3M19 9l1.5-2.5"/></symbol>
+  <symbol id="i-henna" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11Z"/><path d="M9.500 15a2.500 2.500 0 0 0 2.500 2.500"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><path d="m4 20 1-4L17 4a2.100 2.100 0 0 1 3 3L8 19l-4 1Z"/><path d="m14.500 6.500 3 3"/></symbol>
+  <symbol id="i-higiene" viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-precisao" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.700-5A8.500 8.500 0 1 1 8 19.300L3 21Z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2L9 9.500Z"/></symbol>
+</svg>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="rv">
+    <p class="selo"><b aria-hidden="true">5.0 ★</b> no Google · 36+ avaliações</p>
+    <h1 style="margin-top:1.4rem">O seu olhar, mais bonito sem deixar de ser o seu.</h1>
+    <p class="sub" style="margin-top:1.2rem">Sobrancelhas desenhadas à linha, fio a fio, em Paço de Arcos. Marque em segundos.</p>
+    <div class="cta" style="margin-top:1.8rem">
+      <a class="btn btn-ouro pulse" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
+      <small>Resposta rápida, de terça a sábado</small>
+    </div>
+  </div>
+  <!-- Linha dourada que se desenha sozinha -->
+  <svg class="arco" viewBox="0 0 400 200" role="img" aria-label="Linha dourada desenhando o arco de uma sobrancelha">
+    <path class="fio"  d="M20 150 C 90 50, 230 20, 380 95"/>
+    <path class="fino" d="M20 165 C 100 80, 240 55, 380 110"/>
+    <path class="fino" d="M30 135 C 110 40, 240 10, 372 80"/>
+    <circle cx="380" cy="95" r="4"/>
+  </svg>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="servicos" id="servicos">
+  <div class="wrap"><header class="rv">
+    <h2>Cinco técnicas, uma só ideia: precisão.</h2>
+    <p>Deslize para ver cada serviço e toque para perguntar disponibilidade.</p>
+  </header></div>
+
+  <div class="trilho" id="trilho" tabindex="0" aria-label="Serviços">
+    <article class="card"><svg class="ico"><use href="#i-linha"/></svg><h3>Design com linha</h3>
+      <p>Threading: remove o pelo pela raiz, com linha de algodão. Linhas limpas, sem irritar a pele.</p>
+      <a class="btn btn-ouro" data-wa data-msg="Design de Sobrancelhas com Linha" href="#">Quero este</a></article>
+    <article class="card"><svg class="ico"><use href="#i-lami"/></svg><h3>Brow lamination</h3>
+      <p>Pelos alinhados, fixos e com volume. Efeito penteado que dura semanas.</p>
+      <a class="btn btn-ouro" data-wa data-msg="Brow Lamination" href="#">Quero este</a></article>
+    <article class="card"><svg class="ico"><use href="#i-lash"/></svg><h3>Lifting de pestanas</h3>
+      <p>Pestanas naturais curvadas e levantadas, sem extensões e sem rímel todos os dias.</p>
+      <a class="btn btn-ouro" data-wa data-msg="Lifting de Pestanas" href="#">Quero este</a></article>
+    <article class="card"><svg class="ico"><use href="#i-henna"/></svg><h3>Henna</h3>
+      <p>Cor natural que preenche falhas e define a forma, com pigmento que também tinge a pele por baixo.</p>
+      <a class="btn btn-ouro" data-wa data-msg="Henna" href="#">Quero este</a></article>
+    <article class="card"><svg class="ico"><use href="#i-micro"/></svg><h3>Microblading e Nanoblading</h3>
+      <p>Pelos desenhados um a um, para um resultado semipermanente e muito natural.</p>
+      <a class="btn btn-ouro" data-wa data-msg="Microblading / Nanoblading" href="#">Quero este</a></article>
+  </div>
+  <div class="pontos" id="pontos" aria-hidden="true"></div>
+</section>
+
+<!-- ============ PORQUÊ ============ -->
+<section class="porque">
+  <div class="wrap">
+    <h2 class="rv">Cuidado em cada detalhe.</h2>
+    <ul>
+      <li class="rv"><svg class="ico"><use href="#i-higiene"/></svg><div><h3>Higiene rigorosa</h3><p>Material limpo e protegido para cada cliente.</p></div></li>
+      <li class="rv" style="--d:.08s"><svg class="ico"><use href="#i-precisao"/></svg><div><h3>Precisão ao milímetro</h3><p>Medimos o seu rosto para desenhar a forma que o favorece.</p></div></li>
+      <li class="rv" style="--d:.16s"><svg class="ico"><use href="#i-zap"/></svg><div><h3>Marcação rápida</h3><p>Um toque no WhatsApp e a mensagem já vai escrita.</p></div></li>
+      <li class="rv" style="--d:.24s"><svg class="ico"><use href="#i-pin"/></svg><div><h3>Perto de si</h3><p>Em Paço de Arcos, a poucos passos da estação.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EQUIPA ============ -->
+<section class="equipa">
+  <div class="wrap">
+    <h2 class="rv">Quem cuida do seu olhar</h2>
+    <div class="par">
+      <div class="pessoa rv"><div class="avatar" aria-hidden="true">M</div><div><h3>Márcia</h3><p>Especialista em design com linha e brow lamination. Mão leve e olho clínico.</p></div></div>
+      <div class="pessoa rv" style="--d:.1s"><div class="avatar" aria-hidden="true">D</div><div><h3>Djamila</h3><p>Especialista em henna, pestanas e microblading. Resultados naturais, sempre.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVA SOCIAL ============ -->
+<section class="prova">
+  <div class="wrap">
+    <header class="rv"><h2>5.0 ★ no Google</h2><p style="opacity:.75;margin-top:.5rem">O que dizem as clientes.</p></header>
+    <!-- SUBSTITUA pelos testemunhos reais copiados do Google -->
+    <div class="slides">
+      <blockquote><span class="est">★★★★★</span><p>“Finalmente sobrancelhas com forma e que parecem minhas.”</p><cite>Cliente · Google</cite></blockquote>
+      <blockquote><span class="est">★★★★★</span><p>“Delicadas, simpáticas e muito profissionais. Já marquei a próxima.”</p><cite>Cliente · Google</cite></blockquote>
+      <blockquote><span class="est">★★★★★</span><p>“O lifting de pestanas mudou o meu olhar. Recomendo.”</p><cite>Cliente · Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCALIZAÇÃO ============ -->
+<section class="local" id="local">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2>Visite o estúdio</h2>
+      <div class="info" style="margin-top:1.8rem">
+        <div><svg class="ico"><use href="#i-pin"/></svg><p><strong>Sobrancelhas à Linha</strong>R. Alfredo Lopes Vilaverde 10A<br>2770-004 Paço de Arcos</p></div>
+        <div><svg class="ico"><use href="#i-relogio"/></svg><p><strong>Terça a sábado</strong>Até às 19h00</p></div>
+      </div>
+    </div>
+    <div class="rv" style="--d:.1s;display:grid;gap:.8rem;align-content:center">
+      <a class="btn btn-vidro" data-maps href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Abrir no Google Maps</a>
+      <a class="btn btn-ouro" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="ano"></span> Sobrancelhas à Linha · Paço de Arcos</footer>
+
+<!-- ============ DOCK FIXO ============ -->
+<nav class="dock" aria-label="Ações rápidas">
+  <a class="btn btn-ouro" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Marcar no WhatsApp</a>
+  <a class="btn btn-vidro" data-maps href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Como chegar</a>
+</nav>
+
+<script>
+/* ============ CONFIGURAÇÃO · edite apenas aqui ============ */
+const WHATSAPP = "351900000000"; // TROCAR: indicativo + número, só dígitos (ex.: 351912345678)
+const MORADA   = "R. Alfredo Lopes Vilaverde 10A, 2770-004 Paço de Arcos, Portugal";
+const MSG      = "Olá! Vi o vosso site e gostaria de marcar uma sessão.";
+
+/* Links do WhatsApp (mensagem pré-preenchida; os cartões acrescentam o serviço) */
+document.querySelectorAll("[data-wa]").forEach(a=>{
+  const extra = a.dataset.msg ? ` Tenho interesse em: ${a.dataset.msg}.` : "";
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG + extra)}`;
+  a.target = "_blank"; a.rel = "noopener";
+});
+/* Links do Google Maps */
+document.querySelectorAll("[data-maps]").forEach(a=>{
+  a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MORADA);
+});
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* ============ REVEAL AO SCROLL ============ */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}),{threshold:.15, rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* ============ CARROSSEL: escala/profundidade conforme a distância ao centro ============ */
+const trilho = document.getElementById("trilho");
+const cards  = [...trilho.children];
+const pontos = document.getElementById("pontos");
+cards.forEach(()=>pontos.appendChild(document.createElement("i")));
+const dots = [...pontos.children];
+let tick = false;
+
+function atualiza(){
+  const c = trilho.getBoundingClientRect(); const mid = c.left + c.width/2;
+  let melhor = 0, menor = Infinity;
+  cards.forEach((card,i)=>{
+    const r = card.getBoundingClientRect();
+    const d = Math.abs(r.left + r.width/2 - mid);
+    const t = Math.min(d / (c.width*.6), 1);       // 0 = centrado, 1 = longe
+    card.style.setProperty("--s", (1 - t*.1).toFixed(3));
+    card.style.setProperty("--o", (1 - t*.4).toFixed(3));
+    if(d < menor){ menor = d; melhor = i; }
+  });
+  dots.forEach((d,i)=>d.classList.toggle("on", i===melhor));
+  tick = false;
+}
+trilho.addEventListener("scroll", ()=>{ if(!tick){ tick = true; requestAnimationFrame(atualiza); } },{passive:true});
+addEventListener("resize", atualiza);
+atualiza();
+
+/* Setas do teclado no carrossel */
+trilho.addEventListener("keydown", e=>{
+  if(e.key==="ArrowRight") trilho.scrollBy({left: cards[0].offsetWidth, behavior:"smooth"});
+  if(e.key==="ArrowLeft")  trilho.scrollBy({left:-cards[0].offsetWidth, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
